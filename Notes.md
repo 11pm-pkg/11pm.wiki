@@ -6,7 +6,7 @@ Not all of these will definitely be used. URLs are to homepages and sizes are th
   - ~~talloc (https://talloc.samba.org) - 79K~~
 - Argument parsing
   - argtable3 (http://www.argtable.org) - ??K
-    - Not in any package managers currently
+    - Not in any package managers currently, but single-file source (vendorable)
   - argtable2 (http://argtable.sourceforge.net) - 26K
 - JSON parsing
   - ~~json-c? (https://github.com/json-c/json-c/wiki) - 43K~~
