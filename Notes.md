@@ -17,6 +17,6 @@ Not all of these will definitely be used. URLs are to homepages and sizes are th
 - Archive handling
   - libarchive (http://www.libarchive.org/) - 700K
 - Database
-  - SQLite? (https://sqlite.org/) - 1.1M
+  - SQLite (https://sqlite.org/) - 1.1M
 - Git handling
   - libgit2 (https://libgit2.github.com/) - 879K
