@@ -1,10 +1,10 @@
-Welcome to the HPM Wiki - the (current) home of HPM documentation.
+Welcome to the 11pm Wiki - the (current) home of 11pm documentation.
 
-If you'd like to see our plans and road-map, please visit [the Trello board](https://trello.com/b/WNIUaPej/hpm).
+If you'd like to see our plans and road-map, please visit [the Trello board](https://trello.com/b/WNIUaPej/11pm).
 
 
 ### Format Documentation ###
 
-- [HPM Repository Format](HPM-Repository-Format)
-- HPM Package Format _(coming soon)_
-- HPM Build Configuration Format _(coming soon)_
+- [11pm Repository Format](11pm-Repository-Format)
+- 11pm Package Format _(coming soon)_
+- 11pm Build Configuration Format _(coming soon)_
