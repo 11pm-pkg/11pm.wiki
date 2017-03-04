@@ -20,7 +20,7 @@ configuration]_. The package description does not define any way to keep itself
 in sync with some server - see the [repository docs].
 
 [repository docs]: 11pm-Repository-Format
-[build configuration]: .
+[build configuration]: 11pm-Configuration-Format
 
 A _package_ is a directory containing a number of JSON files with specific
 names. Files not recognised as a part of a package are completely ignored by
