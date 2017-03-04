@@ -27,7 +27,8 @@ names. Files not recognised as a part of a package are completely ignored by
 11pm (unless mentioned in one of the JSON files, more on that below). There
 are two types of files - one `package.json` file and many `version-*.json`
 files. `package.json` gives general information relating to the package,
-while `version-*.json` indicates how to build a particular version.
+while `version-*.json` indicates how to build a particular version. Details
+are given below.
 
 There (will be) also a tool to generate the JSON files from a single YAML file,
 using an intuitive and more pleasant format with some neat extra features. It
