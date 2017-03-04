@@ -87,7 +87,7 @@ directory `<repository>/configurations/<id>/`, where `id` is the full package
 ID (e.g. `<repository>/configurations/github.com/11pm-pkg/11pm/`). This has the
 same structure and consequences as the `packages` directory. If found, it
 should contain all the files necessary for describing what build configurations
-to use according to the [configurations format](11pm-Configurations-Format).
+to use according to the [configurations format](11pm-Configuration-Format).
 
 If there are any other files relevant to using 11pm on a particular system,
 they can also be distributed using the repository system. Note, however, that
