@@ -63,7 +63,7 @@ are given below.
 ### `package.json` ###
 
 This file provides information about the package as a whole. It consists of a
-JSON Object, with the following structure. All properties are required.
+JSON object, with the following structure. All properties are required.
 
 - `"id"` (string): The unique ID for this package. See the [ID format]
   (11pm-ID-Format).
@@ -83,6 +83,38 @@ JSON Object, with the following structure. All properties are required.
   (note: do not include a leading 'v' as you might for a VCS tag).
 
 <!--.... 1 ....... 2 ....... 3 ....... 4 ....... 5 ....... 6 ....... 7 ...5..-->
+
+### `version-*.json` ###
+
+Each of these files provides the information required by 11pm to build the
+package. The `*` must be replaced with the exact string as found in the
+`"versions"` array in `package.json`, e.g. `version-1.7.3.json`. It consists
+of a JSON object, with the following structure. All properties are required,
+unless otherwise marked.
+
+- `"source"` (object): Information about the source archive. Only tarballs
+  are supported, and only `.gz`, `.bz2`/`.bzip2`, and `.xz` compression methods
+  should be used (no compression is also fine).
+  - `"urls"` (array of strings): Fully-qualified URLs to download the archive
+    from. They will be tried in order. See mirrors the note below for more
+    details.
+  - `"mirror-friendly"` (boolean, optional): Defaults to `true`. If the upstream
+    host doesn't like people creating mirrors without permission, set this to
+    false. See the mirror notes for behaviour. If you've got a package that
+    _really_ needs to come from the correct source (e.g. ssl libraries, which
+    can contain root certs), you can set this to the string "ABSOLUTELY_NOT",
+    in which case no mirror will ever be tried.
+- ...
+
+
+Notes
+-----
+
+#### Mirrors ####
+
+If the containing repository has a mirror registered to it, the protocol will be
+stripped and the remaining section will be appended to the mirror URL. If the
+mirror cannot provide the file, the original URL will be used.
 
 
 [repository docs]: 11pm-Repository-Format
