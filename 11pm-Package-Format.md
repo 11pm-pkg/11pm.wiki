@@ -12,11 +12,8 @@ a server. See the _[repository docs]_ for how to do this.
 
 A _package_ is a directory containing a number of JSON files with specific
 names. Files not recognised as a part of a package are completely ignored by
-11pm (unless mentioned in one of the JSON files, more on that below). There
-are two types of files - one `package.json` file and many `version-*.json`
-files. `package.json` gives general information relating to the package,
-while `version-*.json` indicates how to build a particular version. Details
-are given below.
+11pm (unless mentioned in one of the JSON files). They are described [below]
+(#recognised-files).
 
 
 Convenience tools
@@ -53,14 +50,23 @@ some delay is expected between an upstream version being released and the
 package being updated).
 
 
-`package.json`
---------------
+Recognised files
+----------------
+
+There
+are two types of files - one `package.json` file and many `version-*.json`
+files. `package.json` gives general information relating to the package,
+while `version-*.json` indicates how to build a particular version. Details
+are given below.
+
+
+### `package.json` ###
 
 This file provides information about the package as a whole. It consists of a
 JSON Object, with the following structure. All properties are required.
 
-- `"id"` (string): The unique ID for this package. See the
-  [ID format](11pm-ID-Format).
+- `"id"` (string): The unique ID for this package. See the [ID format]
+  (11pm-ID-Format).
 - `"name"` (string): This is a shorter, more user-friendly name for the package.
 - `"info"` (object): Various package metadata.
   - `"homepage"` (string): The canonical HTTP homepage for the package.
