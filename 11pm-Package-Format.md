@@ -32,7 +32,7 @@ probably less error-prone) as a whole.
 Description policy
 ------------------
 
-11pm was designed around ideas similar to libraries - stop rewriting the
+11pm is designed around ideas similar to libraries - stop rewriting the
 build instructions for each package in each distribution, instead write
 one set of instructions that everyone can use. For this reason, a package
 description should never pass arguments to the build system (except those
