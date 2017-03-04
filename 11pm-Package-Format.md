@@ -14,11 +14,6 @@ proper 11pm package will always specify all versions released (although
 some delay is expected between an upstream version being released and the
 package being updated).
 
-Note that a conforming package description does not contain information on
-what options to use when building a package - that is the role of the _[build
-configuration]_. The package description does not define any way to keep itself
-in sync with some server - see the [repository docs].
-
 [repository docs]: 11pm-Repository-Format
 [build configuration]: 11pm-Configuration-Format
 
@@ -35,6 +30,23 @@ using an intuitive and more pleasant format with some neat extra features. It
 (will be) the recommended way to write package descriptions. The JSON format
 described here is the one used directly by 11pm, since it will be simpler to
 implement (and probably less error-prone) as a whole.
+
+
+Description policy
+------------------
+
+11pm was designed around ideas similar to libraries - stop rewriting the
+build instructions for each package in each distribution, instead write
+one set of instructions that everyone can use. For this reason, a package
+description should never pass arguments to the build system (except those
+required to comply with the fake-install strategy used by 11pm) or apply
+patches.
+
+If there is a particularly useful patch that you think important to include
+(e.g. to remove bash-isms from configure scripts), you may include the patch
+in the package directory. You must still refrain from trying to apply the
+patch in your package description - leave that decision to the build
+configurations.
 
 
 `package.json`
