@@ -57,7 +57,7 @@ package being updated).
 --------------
 
 This file provides information about the package as a whole. It consists of a
-JSON Object, with the following structure.
+JSON Object, with the following structure. All properties are required.
 
 - `"id"` (string): The unique ID for this package. See the [ID format](11pm-IDs)
 - `"name"` (string): This is a shorter, more user-friendly name for the package.
