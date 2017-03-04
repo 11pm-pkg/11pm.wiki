@@ -1,3 +1,6 @@
+<img src="https://11pm-pkg.github.io/assets/images/11pm-logo.png" width="350"
+     title="11pm" alt="⫫PM">
+
 Welcome to the 11pm Wiki - the (current) home of 11pm documentation.
 
 If you'd like to see our plans and road-map, please visit [the Trello board](https://trello.com/b/WNIUaPej/11pm).
