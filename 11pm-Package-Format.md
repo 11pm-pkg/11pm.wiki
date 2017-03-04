@@ -7,11 +7,32 @@ The purpose of the package description is to provide a reusable set of
 instructions. The same description could be used by 11pm users on entirely
 distinct distributions, and even by other package managers.
 
+11pm packages also allow multiple versions to be specified for a package.
+Due to 11pm's motivations, there is no way to specify which is "stable" or
+"recommended" - that is one of the roles of the _[build configuration]_. A
+proper 11pm package will always specify all versions released (although
+some delay is expected between an upstream version being released and the
+package being updated).
+
 Note that a conforming package description does not contain information on
-what options to use when building a package - that is the role of the _build
-configuration_. The package description does not define any way to keep itself
+what options to use when building a package - that is the role of the _[build
+configuration]_. The package description does not define any way to keep itself
 in sync with some server - see the [repository docs].
 
 [repository docs]: 11pm-Repository-Format
+[build configuration]: .
 
-<!--.... 1 ....... 2 ....... 3 ....... 4 ....... 5 ....... 6 ....... 7 ......-->
+A _package_ is a directory containing a number of JSON files with specific
+names. Files not recognised as a part of a package are completely ignored by
+11pm (unless mentioned in one of the JSON files, more on that below). There
+are two types of files - one `package.json` file and many `version-*.json`
+files. `package.json` gives general information relating to the package,
+while `version-*.json` indicates how to build a particular version.
+
+There (will be) also a tool to generate the JSON files from a single YAML file,
+using an intuitive and more pleasant format with some neat extra features. It
+(will be) the recommended way to write package descriptions. The JSON format
+described here is the one used directly by 11pm, since it will be simpler to
+implement (and probably less error-prone) as a whole.
+
+<!--.... 1 ....... 2 ....... 3 ....... 4 ....... 5 ....... 6 ....... 7 ...5..-->
