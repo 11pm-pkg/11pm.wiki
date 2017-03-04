@@ -36,4 +36,27 @@ using an intuitive and more pleasant format with some neat extra features. It
 described here is the one used directly by 11pm, since it will be simpler to
 implement (and probably less error-prone) as a whole.
 
+
+`package.json`
+--------------
+
+This file provides information about the package as a whole. It consists of a
+JSON Object, with the following structure.
+
+- `"id"` (string): The unique ID for this package. See the [ID format](11pm-IDs)
+- `"name"` (string): This is a shorter, more user-friendly name for the package.
+- `"info"` (object): Various package metadata.
+  - `"homepage"` (string): The canonical HTTP homepage for the package.
+  - `"summary"` (string): A short, one-sentence description of the package. It
+    could easily be the first sentence of the description. It should fit within
+    70 characters for comfortable display on an 80-wide terminal.
+  - `"description"` (string): A long description of the package, usually one or
+    two paragraphs. It could be the first one or two paragraphs of the README,
+    however the only requirement is that it accurately represents the package.
+- `"versions"` (array of strings): List of available versions. Each entry
+  corresponds to one `version-*.json` file. It must be sorted in numerically
+  ascending order - for example Node.js 4.7.0 comes before 6.0.0 (even though
+  the former is more recent). Example: [ "1.0.0", "1.0.1", "1.1.0", "2.0.0" ]
+  (note: do not include a leading 'v' as you might for a VCS tag).
+
 <!--.... 1 ....... 2 ....... 3 ....... 4 ....... 5 ....... 6 ....... 7 ...5..-->
