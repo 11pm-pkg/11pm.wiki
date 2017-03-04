@@ -9,5 +9,5 @@ If you'd like to see our plans and road-map, please visit [the Trello board](htt
 ### Format Documentation ###
 
 - [11pm Repository Format](11pm-Repository-Format)
-- 11pm Package Format _(coming soon)_
+- [11pm Package Format](11pm-Package-Format)
 - 11pm Build Configuration Format _(coming soon)_
