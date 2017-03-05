@@ -46,7 +46,7 @@ This file provides information about the package as a whole. It consists of a JS
 
 Each of these files provides the information required by 11pm to build the package. The `*` must be replaced with the exact string as found in the `"versions"` array in `package.json`, e.g. `version-1.7.3.json`. It consists of a JSON object, with the following structure. All properties are required, unless otherwise marked.
 
-- `"source"` (object): Information about the source archive. Only tarballs are supported, and only `.gz`, `.bz2`/`.bzip2`, and `.xz` compression methods should be used (no compression is also fine).
+- `"source"` (object): Information for downloading the source archive. Only tarballs are supported, and only `.gz`, `.bz2`/`.bzip2`, and `.xz` compression methods should be used (no compression is also fine).
   - `"urls"` (array of strings): Fully-qualified URLs to download the archive from. They will be tried in order. HTTP, HTTPS, and FTP are supported. See the [mirrors note](#mirrors) below for more details.
   - `"mirror-friendly"` (boolean, optional): Defaults to `true`. Other valid values are `false` and `"ABSOLUTELY_NOT"`. See the [note on mirrors](#mirrors) below.
   - `"MD5"` (string, optional): Hexadecimal hash of the tarball (exactly as downloaded), calculated using the MD5 algorithm. At least one hash must be provided.
