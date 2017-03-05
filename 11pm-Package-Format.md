@@ -53,6 +53,8 @@ Each of these files provides the information required by 11pm to build the packa
   - `"SHA1"` (string, optional): Hexadecimal hash of the tarball (exactly as downloaded), calculated using the SHA-1 algorithm. At least one hash must be provided.
   - `"SHA256"` (string, optional): Hexadecimal hash of the tarball (exactly as downloaded), calculated using the SHA-256 algorithm. At least one hash must be provided.
   - `"SHA512"` (string, optional): Hexadecimal hash of the tarball (exactly as downloaded), calculated using the SHA-512 algorithm. At least one hash must be provided.
+- `"extract-directory"` (string, optional): Extract the archive in the given subdirectory, instead of the default. Does not change where scripts are run from. This directory may or may not exist, it and any parent directories will be created if need be. The path must be normalised, and not go into any parent directories.
+- `"change-directory"` (string, optional): Switches to the specified directory before running commands. This directory may or may not exist, it and any parent directories will be created if need be. The path must be normalised, and not go into any parent directories. This will usually be used, since most archives put everything in a subdirectory and 11pm doesn't try to detect this. It might also be useful if the package should be built from a subdirectory (e.g. gcc, CMake packages, etc.).
 - `"instructions"` (object): Commands for running various build-related tasks. See the [commands note](#commands) for info on how commands are executed.
 
 
@@ -72,7 +74,7 @@ To get the URL for downloading from a mirror, the protocol is stripped from the 
 
 ### Commands ###
 
-There are two formats for command strings. The commands are run from the source directory. To facilitate 11pm's fake-install strategy, as well as installing to arbitrary prefixes, various other environment variables are available at to all commands. They are listed below.
+There are two formats for command strings. The default working directory is that where the archive was extracted, though this can be changed using the `"change-directory"` property. To facilitate 11pm's fake-install strategy, as well as installing to arbitrary prefixes, various other environment variables are available at to all commands. They are listed below.
 
 If the command starts with `#@`, then the rest is the path to an executable file, relative to the package directory. An example is `"#@scripts/build.py"`, which will execute the file `build.py` in the `scripts` subdirectory of this package description (assuming it is marked executable and has the right shebang line).
 
@@ -83,6 +85,7 @@ Build configurations are expressed in terms of _environment variables_ and _buil
 Extra environment variables:
 
 - `PKGDEFDIR` is the package definition directory.
+- `PKGVERSTR` is the version string for this package, e.g. `1.0.0`.
 - `PREFIX` is the final install prefix, e.g. `/usr`. Note that the install step must instruct the build system to put the files into `DESTDIR`.
 - `SYSCONFDIR` is the preferred configuration directory root, e.g. `/etc`. Note that many packages' build systems will add its own directory to this, so you'll want to be sure if you're specifying another name.
 - `DESTDIR` is the directory in which the install must be faked, e.g. `/usr/11pm/install/github.com/11pm-pkg/11pm/1.0.0/`. It will always have a trailing slash.
