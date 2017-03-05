@@ -56,6 +56,9 @@ Each of these files provides the information required by 11pm to build the packa
 - `"extract-directory"` (string, optional): Extract the archive in the given subdirectory, instead of the default. Does not change where scripts are run from. This directory may or may not exist, it and any parent directories will be created if need be. The path must be normalised, and not go into any parent directories.
 - `"change-directory"` (string, optional): Switches to the specified directory before running commands. This directory may or may not exist, it and any parent directories will be created if need be. The path must be normalised, and not go into any parent directories. This will usually be used, since most archives put everything in a subdirectory and 11pm doesn't try to detect this. It might also be useful if the package should be built from a subdirectory (e.g. gcc, CMake packages, etc.).
 - `"instructions"` (object): Commands for running various build-related tasks. See the [commands note](#commands) for info on how commands are executed.
+  - `"build"` (string): Instructions for building/compiling the package. This includes any configure steps (e.g. `./configure`, running cmake, etc.).
+  - `"install"` (string): Instructions for installing the package's files. All files **must** be installed into `DESTDIR`, so that 11pm can track them.
+  - `"test"` (string, optional): Instructions to run tests for the package. If this command is run, it will be after running `build` but before running `install`. If this command exits with code `0`, then the tests are considered to have passed. Otherwise, the user will be given the chance to examine the output and decide whether or not to continue.
 
 
 Notes
