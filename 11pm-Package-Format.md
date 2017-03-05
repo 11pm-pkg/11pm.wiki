@@ -92,10 +92,12 @@ Extra environment variables:
 - `FPREFIX` is equivalent to `${DESTDIR}${PREFIX}`. You may find this useful if the package's build system can't use `DESTDIR` cleverly.
 - `FSYSCONFDIR` is equivalent to `${DESTDIR}${SYSCONFDIR}`. You may find this useful if the package's build system can't use `DESTDIR` cleverly.
 
-For the sake of reference, the commands for an autotools package would look like so. If you're writing the JSON, make sure you properly escape the double-quotes.
+For the sake of reference, the basic form used by 11pm (which is like any autotools package) is like so. If you're writing the JSON, make sure you properly escape the double-quotes.
 
-- `"build"`: `./configure --prefix="$PREFIX" --sysconfdir="$SYSCONFDIR" "$@" && make`
-- `"install"`: `make DESTDIR="$DESTDIR"`
+- `change-directory`: `11pm-1.0.0`
+- `instructions`:
+  - `build`: `./configure --prefix="$PREFIX" --sysconfdir="$SYSCONFDIR" "$@" && make`
+  - `install`: `make DESTDIR="$DESTDIR"`
 
 
 [repository docs]: 11pm-Repository-Format
