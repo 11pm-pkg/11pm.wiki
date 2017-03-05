@@ -61,25 +61,13 @@ Notes
 
 #### Mirrors ####
 
-Users can register mirrors with 11pm. When a mirror is registered, downloads will
-be attempted from that mirror. If one mirror fails to download, the next will be
-tried. If all mirrors fail (e.g. the file is not available on that mirror), then
-11pm will try to download from the original URLs.
+Users can register mirrors with 11pm. When a mirror is registered, downloads will be attempted from that mirror. If one mirror fails to download, the next will be tried. If all mirrors fail (e.g. the file is not available on that mirror), then 11pm will try to download from the original URLs.
 
-If the `"mirror-friendly"` property is `false`, then instead the original URLs
-will be tried first. A mirror will still be used if the file cannot be obtained
-from the original URLs.
+If the `"mirror-friendly"` property is `false`, then instead the original URLs will be tried first. A mirror will still be used if the file cannot be obtained from the original URLs.
 
-If the `"mirror-friendly"` property is `"ABSOLUTELY_NOT"`, then 11pm will only
-download from the original URLs, never an 11pm mirror. This may be desirable if,
-for example, the package contains important public keys (e.g. root certificates),
-that absolutely must not be altered or added to.
+If the `"mirror-friendly"` property is `"ABSOLUTELY_NOT"`, then 11pm will only download from the original URLs, never an 11pm mirror. This may be desirable if, for example, the package contains important public keys (e.g. root certificates), that absolutely must not be altered or added to.
 
-To get the URL for downloading from a mirror, the protocol is stripped from the
-origin and the resulting string is joined with the mirror string. For example,
-if a tarball is located at `https://github.com/11pm-pkg/11pm/releases/v1.0.0/11pm-1.0.0.tar.gz`,
-and the mirror is `https://mirror.example.com/11pm`, then the resulting URL will be
-`https://mirror.example.com/11pm/github.com/11pm-pkg/11pm/releases/v1.0.0/11pm-1.0.0.tar.gz`.
+To get the URL for downloading from a mirror, the protocol is stripped from the origin and the resulting string is joined with the mirror string. For example, if a tarball is located at `https://github.com/11pm-pkg/11pm/releases/v1.0.0/11pm-1.0.0.tar.gz`, and the mirror is `https://mirror.example.com/11pm`, then the resulting URL will be `https://mirror.example.com/11pm/github.com/11pm-pkg/11pm/releases/v1.0.0/11pm-1.0.0.tar.gz`.
 
 
 [repository docs]: 11pm-Repository-Format
