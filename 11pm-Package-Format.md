@@ -96,14 +96,22 @@ unless otherwise marked.
   are supported, and only `.gz`, `.bz2`/`.bzip2`, and `.xz` compression methods
   should be used (no compression is also fine).
   - `"urls"` (array of strings): Fully-qualified URLs to download the archive
-    from. They will be tried in order. See mirrors the note below for more
-    details.
-  - `"mirror-friendly"` (boolean, optional): Defaults to `true`. If the upstream
-    host doesn't like people creating mirrors without permission, set this to
-    false. See the mirror notes for behaviour. If you've got a package that
-    _really_ needs to come from the correct source (e.g. ssl libraries, which
-    can contain root certs), you can set this to the string "ABSOLUTELY_NOT",
-    in which case no mirror will ever be tried.
+    from. They will be tried in order. HTTP, HTTPS, and FTP are supported.
+    See mirrors the note below for more details.
+  - `"mirror-friendly"` (boolean, optional): Defaults to `true`. Other valid
+    values are `false` and `"ABSOLUTELY_NOT"`. See the note on mirrors below.
+  - `"MD5"` (string, optional): Hexadecimal hash of the tarball (exactly as
+    downloaded), calculated using the MD5 algorithm. At least one hash must
+    be provided.
+  - `"SHA1"` (string, optional): Hexadecimal hash of the tarball (exactly as
+    downloaded), calculated using the SHA-1 algorithm. At least one hash must
+    be provided.
+  - `"SHA256"` (string, optional): Hexadecimal hash of the tarball (exactly as
+    downloaded), calculated using the SHA-256 algorithm. At least one hash must
+    be provided.
+  - `"SHA512"` (string, optional): Hexadecimal hash of the tarball (exactly as
+    downloaded), calculated using the SHA-512 algorithm. At least one hash must
+    be provided.
 - ...
 
 
@@ -112,9 +120,25 @@ Notes
 
 #### Mirrors ####
 
-If the containing repository has a mirror registered to it, the protocol will be
-stripped and the remaining section will be appended to the mirror URL. If the
-mirror cannot provide the file, the original URL will be used.
+Users can register mirrors with 11pm. When a mirror is registered, downloads will
+be attempted from that mirror. If one mirror fails to download, the next will be
+tried. If all mirrors fail (e.g. the file is not available on that mirror), then
+11pm will try to download from the original URLs.
+
+If the `"mirror-friendly"` property is `false`, then instead the original URLs
+will be tried first. A mirror will still be used if the file cannot be obtained
+from the original URLs.
+
+If the `"mirror-friendly"` property is `"ABSOLUTELY_NOT"`, then 11pm will only
+download from the original URLs, never an 11pm mirror. This may be desirable if,
+for example, the package contains important public keys (e.g. root certificates),
+that absolutely must not be altered or added to.
+
+To get the URL for downloading from a mirror, the protocol is stripped from the
+origin and the resulting string is joined with the mirror string. For example,
+if a tarball is located at `https://github.com/11pm-pkg/11pm/releases/v1.0.0/11pm-1.0.0.tar.gz`,
+and the mirror is `https://mirror.example.com/11pm`, then the resulting URL will be
+`https://mirror.example.com/11pm/github.com/11pm-pkg/11pm/releases/v1.0.0/11pm-1.0.0.tar.gz`.
 
 
 [repository docs]: 11pm-Repository-Format
