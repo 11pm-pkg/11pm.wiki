@@ -59,7 +59,7 @@ Each of these files provides the information required by 11pm to build the packa
 Notes
 -----
 
-#### Mirrors ####
+### Mirrors ###
 
 Users can register mirrors with 11pm. When a mirror is registered, downloads will be attempted from that mirror. If one mirror fails to download, the next will be tried. If all mirrors fail (e.g. the file is not available on that mirror), then 11pm will try to download from the original URLs.
 
