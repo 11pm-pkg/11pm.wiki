@@ -53,7 +53,7 @@ Each of these files provides the information required by 11pm to build the packa
   - `"SHA1"` (string, optional): Hexadecimal hash of the tarball (exactly as downloaded), calculated using the SHA-1 algorithm. At least one hash must be provided.
   - `"SHA256"` (string, optional): Hexadecimal hash of the tarball (exactly as downloaded), calculated using the SHA-256 algorithm. At least one hash must be provided.
   - `"SHA512"` (string, optional): Hexadecimal hash of the tarball (exactly as downloaded), calculated using the SHA-512 algorithm. At least one hash must be provided.
-- ...
+- `"instructions"` (object): Commands for running various build-related tasks. See the [commands note](#commands) for info on how commands are executed.
 
 
 Notes
@@ -68,6 +68,31 @@ If the `"mirror-friendly"` property is `false`, then instead the original URLs w
 If the `"mirror-friendly"` property is `"ABSOLUTELY_NOT"`, then 11pm will only download from the original URLs, never an 11pm mirror. This may be desirable if, for example, the package contains important public keys (e.g. root certificates), that absolutely must not be altered or added to.
 
 To get the URL for downloading from a mirror, the protocol is stripped from the origin and the resulting string is joined with the mirror string. For example, if a tarball is located at `https://github.com/11pm-pkg/11pm/releases/v1.0.0/11pm-1.0.0.tar.gz`, and the mirror is `https://mirror.example.com/11pm`, then the resulting URL will be `https://mirror.example.com/11pm/github.com/11pm-pkg/11pm/releases/v1.0.0/11pm-1.0.0.tar.gz`.
+
+
+### Commands ###
+
+There are two formats for command strings. The commands are run from the source directory. To facilitate 11pm's fake-install strategy, as well as installing to arbitrary prefixes, various other environment variables are available at to all commands. They are listed below.
+
+If the command starts with `#@`, then the rest is the path to an executable file, relative to the package directory. An example is `"#@scripts/build.py"`, which will execute the file `build.py` in the `scripts` subdirectory of this package description (assuming it is marked executable and has the right shebang line).
+
+Otherwise, the command is interpreted as a shell command, and run via `sh -c`. For example, if the command in the script is `./configure "$@" && make`, then the actual command run will be equivalent to `sh -c './configure "$@" && make' -- arg1 arg2 arg3`.
+
+Build configurations are expressed in terms of _environment variables_ and _build arguments_. The arguments are passed as program arguments to the command, so for the above example these arguments are `arg1`, `arg2`, and `arg3`. For executable files (i.e. commands starting with `#@`), these are provided simply as arguments to that executable file. Environment variables are self-explanatory, though you'd only rarely write commands to make use of custom variables yourself (usually the build system would take care of it).
+
+Extra environment variables:
+
+- `PKGDEFDIR` is the package definition directory.
+- `PREFIX` is the final install prefix, e.g. `/usr`. Note that the install step must instruct the build system to put the files into `DESTDIR`.
+- `SYSCONFDIR` is the preferred configuration directory root, e.g. `/etc`. Note that many packages' build systems will add its own directory to this, so you'll want to be sure if you're specifying another name.
+- `DESTDIR` is the directory in which the install must be faked, e.g. `/usr/11pm/install/github.com/11pm-pkg/11pm/1.0.0/`. It will always have a trailing slash.
+- `FPREFIX` is equivalent to `${DESTDIR}${PREFIX}`. You may find this useful if the package's build system can't use `DESTDIR` cleverly.
+- `FSYSCONFDIR` is equivalent to `${DESTDIR}${SYSCONFDIR}`. You may find this useful if the package's build system can't use `DESTDIR` cleverly.
+
+For the sake of reference, the commands for an autotools package would look like so. If you're writing the JSON, make sure you properly escape the double-quotes.
+
+- `"build"`: `./configure --prefix="$PREFIX" --sysconfdir="$SYSCONFDIR" "$@" && make`
+- `"install"`: `make DESTDIR="$DESTDIR"`
 
 
 [repository docs]: 11pm-Repository-Format
